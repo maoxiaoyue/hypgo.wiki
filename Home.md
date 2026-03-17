@@ -385,6 +385,3 @@ docs: 文件更新
 3. 最小可重現範例
 4. 預期行為與實際行為
 
----
-
-*由 台灣卯小月 用 ❤️ 製作 · [MIT License](https://github.com/maoxiaoyue/hypgo/blob/main/LICENSE)*
