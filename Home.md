@@ -100,7 +100,7 @@ HypGo 的所有功能都圍繞一個迴圈設計：
 
 | 功能 | 說明 |
 |------|------|
-| Bun ORM | MySQL / PostgreSQL / TiDB 讀寫分離（lock-free round-robin） |
+| 由Bun延伸  | MySQL / PostgreSQL / TiDB 讀寫分離（lock-free round-robin） |
 | Redis / KeyDB | 35 個高階方法（KV、Hash、List、Set、ZSet、Pub/Sub、Pipeline） |
 | Cassandra 插件 | 動態載入 |
 
