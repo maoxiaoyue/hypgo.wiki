@@ -1,9 +1,17 @@
 # Schema-first 路由：從零開始的完整指南
 
+本頁說明如何在 HypGo 定義 Schema-first 路由。目前專案仍在早期階段，範例以 v0.8.1 為準，若操作時遇到問題，歡迎在 GitHub Issues 回報。
+
 > HypGo Framework — How to Write Schema Routes
-> 版本：0.8.0 | 2026-03
+> 版本：0.8.1 | 2026-03
 
 ---
+
+## 什麼是 Schema-first 路由？
+
+在 HypGo 中，你先定義路由的「結構」（Schema），包含各種 HTTP 方法、路徑、輸入輸出型別與簡單描述。HypGo 會根據這些資訊自動產生 manifest.yaml，供 AI 參考，也會用來進行Contract 測試。
+
+這樣做的好處是讓人與AI都對結構更清楚，也方便後續維護與測試，節省Token。
 
 ## 人機分工總覽
 
@@ -64,7 +72,7 @@ r.Schema(schema.Route{
 
 Schema 路由引用的 Input/Output 型別定義在 `app/models/` 中。
 
-可以手動寫，也可以用 `hyp generate model` 自動生成骨架（再由人修改欄位）：
+可以手動寫，也可以用 `hyp generate model` hyp 自動生成骨架（再由人修改欄位）：
 
 ```bash
 hyp generate model user
