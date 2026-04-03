@@ -74,7 +74,7 @@ HypGo 的所有功能都圍繞一個迴圈設計：
 
 | 功能 | 說明 | 節省 token 的原理 |
 |------|------|------------------|
-| **[Schema-first](how_to_schema.md) 路由** | 路由攜帶 Input/Output 型別、描述、標籤 | AI 從 metadata 理解 API，不需讀 handler 原始碼 |
+| **[Schema-first](how_to_schema.md) 路由** | 路由攜帶 [Input/Output](intput_output.md) 型別、描述、標籤 | AI 從 metadata 理解 API，不需讀 handler 原始碼 |
 | **Project Manifest** | `hyp context` 產出 YAML/JSON 專案描述 | AI 讀一個檔案就掌握全部路由、型別、設定 |
 | **Contract Testing** | `contract.TestAll(t, router)` 一行驗證 | AI 不需要寫測試程式碼，框架自動驗證 |
 | **AI Rules** | `hyp ai-rules` 生成 5 種 AI 工具配置檔 | 任何 AI 工具開啟專案就知道慣例，零 prompt 設定 |
