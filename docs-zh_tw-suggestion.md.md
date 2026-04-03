@@ -9,7 +9,7 @@
 
 這篇文檔不講理論，只講「你下一步該做什麼」。
 
-如果你剛接觸 HypGo，或者你已經在用但覺得 AI 協作的效果不如預期，這篇文檔會告訴你：怎麼準備材料、怎麼下指令、怎麼讓 AI 少犯錯。
+如果你剛接觸 HypGo，或者你已經在用但覺得 AI 協作的效果不如預期，這篇文檔會建議你：怎麼準備材料、怎麼下指令、怎麼讓 AI 少犯錯。
 
 核心觀念只有一個：**你給 AI 的資訊品質，決定了 AI 產出的程式碼品質。** HypGo 的工具鏈就是幫你用最少的力氣，準備最高品質的資訊。
 
@@ -69,7 +69,7 @@ hyp ai-rules
 
 你不需要把所有原始碼丟給 AI。HypGo 幫你把資訊壓縮到幾個關鍵檔案：
 
-| 材料 | 檔案 | Token 成本 | 包含什麼 |
+| 材料 | 檔案 | Token 成本預估 | 包含什麼 |
 |------|------|-----------|---------|
 | **必備** | `.hyp/context.yaml` | ~500 | 所有路由、型別、server 設定 |
 | **必備** | `AGENTS.md` 或 `CLAUDE.md` | ~300 | 框架慣例、Build/Test 指令 |
@@ -137,7 +137,7 @@ r.Schema(schema.Route{
 }).Handle(getOrderHandler)
 ```
 
-#### 步驟三：告訴 AI 幫你實作（AI 來）
+#### 步驟三：告訴 AI 幫你作（AI 進行）
 
 ```
 請根據 .hyp/context.yaml 中的 schema，實作 createOrderHandler 和 getOrderHandler。
