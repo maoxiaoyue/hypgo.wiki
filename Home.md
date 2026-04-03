@@ -222,8 +222,8 @@ hyp ai-rules
 
 | 文檔 | 說明 |
 |------|------|
-| [theory.md](docs-theory.md) | 人機協作設計模式理論 |
-| [suggestion.md](docs-zh_tw-suggestion.md) | 人機協作開發實戰指南 |
+| [theory.md](theory.md) | 人機協作設計模式理論 |
+| [suggestion.md](suggestion.md) | 人機協作開發實戰指南 |
 | [hyp-cli.md](hyp-cli.md) | CLI 命令完整說明 |
 
 ---
