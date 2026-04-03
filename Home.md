@@ -1,8 +1,13 @@
 # HypGo — 需求驅動的人機協作框架
 
-> 讓 AI 用最少的 token 理解你的專案，用最準確的方式生成程式碼，用零人工的方式驗證結果。
+> 讓 AI 用最少的 token 理解你的專案，用更準確的方式生成程式碼，用零人工、框架驗證的方式驗證結果。
 
 ---
+
+## 這個框架的背景與目標
+
+早期開發時，我原本希望以 QUIC（HTTP/3）作為主要特色。但 2026 年 AI 工具的使用環境變化較大，因此後續調整了設計方向，轉向讓「人機協作」更有效率的開發體驗。
+在 AI 輔助開發中，常見的挑戰是 AI 需要花費大量 token 去理解整個專案。傳統框架中，AI 通常必須閱讀分散在各檔案的 handler、service 與 model，才能推斷 API 結構與業務約束，這不僅消耗 token，也容易產生誤解。
 
 ## 這個框架在解決什麼問題？
 
@@ -16,17 +21,6 @@
 傳統框架：AI 讀 handler → 推斷 Input/Output → 猜測約束 → 生成 → 手動測試
 HypGo：  AI 讀 manifest → 已知 Input/Output → 已知約束 → 生成 → 自動驗證
 ```
-
-### Token 節省實測
-
-| 場景 | 傳統框架 | HypGo | 節省 |
-|------|---------|-------|------|
-| AI 理解 API 結構 | 讀所有 handler（~5,000 tokens） | 讀 manifest.yaml（~500 tokens） | **90%** |
-| AI 理解單一路由 | 讀 handler + service + model（~2,000 tokens） | 讀 schema metadata（~200 tokens） | **90%** |
-| AI 驗證生成的程式碼 | 手動寫測試（~1,500 tokens） | `contract.TestAll()` 一行（~50 tokens） | **97%** |
-| AI 評估修改影響 | 逐檔搜尋 import（~3,000 tokens） | `hyp impact`（~100 tokens） | **97%** |
-
-一個 20 個路由的專案，每次 AI 互動可節省 **4,000-8,000 tokens**。
 
 ### 這不只是成本問題
 
@@ -239,7 +233,7 @@ hyp ai-rules
 | 語言 | Go 1.24+ |
 | 模組路徑 | `github.com/maoxiaoyue/hypgo` |
 | 協議 | HTTP/1.1、HTTP/2、HTTP/3（QUIC） |
-| ORM | Bun |
+| ORM | extending from Bun |
 | 設定 | YAML（Viper） |
 | 授權 | MIT |
 | 測試 | 354 tests, 21 packages, 0 failures |
