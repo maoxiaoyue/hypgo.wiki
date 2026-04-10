@@ -46,12 +46,12 @@
 - [cmd 概覽](cmd)
 
 **設計文件**
-- [背景故事](docs/zh_tw/Story)
-- [理論基礎](docs/zh_tw/theory)
-- [設計建議](docs/zh_tw/suggestion)
-- [Schema 使用方式](docs/zh_tw/how_to_schema)
-- [Input / Output](docs/zh_tw/input_output)
-- [Manifest 說明](docs/zh_tw/manifest)
+- [背景故事](docs\zh_tw\Story)
+- [理論基礎](docs\zh_tw\theory)
+- [設計建議](docs\zh_tw\suggestion)
+- [Schema 使用方式](docs\zh_tw\how_to_schema)
+- [Input / Output](docs\zh_tw\input_output)
+- [Manifest 說明](docs\zh_tw\manifest)
 
 **版本歷史**
 - [v0.4 (2025-11-04)](docs/zh_tw/v0.4.20251104)
@@ -103,8 +103,8 @@
 - [cmd overview](cmd_en)
 
 **Design Docs**
-- [Background Story](docs/en/Story)
-- [Theory](docs/en/theory)
-- [Suggestions](docs/en/suggestion)
-- [How to use Schema](docs/en/how_to_schema)
-- [v0.1 (2025-07-14)](docs/en/v0.1.20250714)
+- [Background Story](docs\en\Story)
+- [Theory](docs\en\theory)
+- [Suggestions](docs\en\suggestion)
+- [How to use Schema](docs\en\how_to_schema)
+- [v0.1 (2025-07-14)](docs\en\v0.1.20250714)
