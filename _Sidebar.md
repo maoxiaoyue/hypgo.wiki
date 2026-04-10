@@ -1,6 +1,6 @@
 ## HypGo
 
-[繁體中文](Home) | [English](Home_en.md)
+[繁體中文](Home) | [English](Home_en)
 
 ---
 
