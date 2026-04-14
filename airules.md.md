@@ -1,4 +1,4 @@
-# pkg/airules — 跨 AI 工具配置檔生成
+# cmd/airules — 跨 AI 工具配置檔生成
 
 自動生成主流 AI 編碼工具的配置檔，讓 Codex、Gemini、Cursor、Windsurf、GitHub Copilot 等工具在開啟 HypGo 專案時，立刻理解框架慣例，省下大量 token。
 
