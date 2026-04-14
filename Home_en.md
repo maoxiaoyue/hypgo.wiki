@@ -17,17 +17,6 @@ Traditional: AI reads handler → infers Input/Output → guesses constraints �
 HypGo:       AI reads manifest → knows Input/Output → knows constraints → generates → auto-validates
 ```
 
-### Token Savings — Real Numbers
-
-| Scenario | Traditional | HypGo | Savings |
-|----------|------------|-------|---------|
-| AI understands API structure | Read all handlers (~5,000 tokens) | Read manifest.yaml (~500 tokens) | **90%** |
-| AI understands single route | Read handler + service + model (~2,000 tokens) | Read schema metadata (~200 tokens) | **90%** |
-| AI validates generated code | Manually write tests (~1,500 tokens) | `contract.TestAll()` one line (~50 tokens) | **97%** |
-| AI assesses change impact | Search imports file by file (~3,000 tokens) | `hyp impact` (~100 tokens) | **97%** |
-
-For a 20-route project, **each AI interaction saves 4,000–8,000 tokens**.
-
 ### Beyond Cost Savings
 
 Token savings create cascading benefits:
