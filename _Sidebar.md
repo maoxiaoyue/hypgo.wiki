@@ -7,7 +7,7 @@
 ## 中文文件
 
 **套件**
-- [config](config) — 設定
+- [config](config.md) — 設定
 - [context](context) — 請求上下文
 - [router](router) — 路由器
 - [server](server) — 伺服器
