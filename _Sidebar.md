@@ -19,31 +19,31 @@
 - [grpc](grpc.md) — gRPC
 
 **AI 協作工具鏈**
-- [schema](schema) — Schema-first 路由
-- [manifest](manifest) — 專案 Manifest
-- [contract](contract) — Contract Testing
-- [errors](errors) — Typed Error Catalog
-- [migrate](migrate) — Migration Diff
-- [scaffold](scaffold) — 智慧 Scaffold
-- [airules](airules) — AI Rules
+- [schema](how_to_schema.md) — Schema-first 路由
+- [manifest](manifest.md) — 專案 Manifest
+- [contract](contract.md) — Contract Testing
+- [errors](errors.md) — Typed Error Catalog
+- [migrate](migrate.md) — Migration Diff
+- [scaffold](scaffold.md) — 智慧 Scaffold
+- [airules](airules.md) — AI Rules
 
 **CLI 命令**
-- [hyp 總覽](hyp-cli)
-- [hyp new](hyp-new)
-- [hyp api](hyp-api)
-- [hyp run](hyp-run)
-- [hyp restart](hyp-restart)
-- [hyp generate](hyp-generate)
-- [hyp migrate](hyp-migrate)
-- [hyp context](hyp-context)
-- [hyp ai-rules](hyp-ai-rules)
-- [hyp chkcomment](hyp-chkcomment)
-- [hyp impact](hyp-impact)
-- [hyp docker](hyp-docker)
-- [hyp health](hyp-health)
-- [hyp version](hyp-version)
-- [hyp difflog](hyp-difflog)
-- [cmd 概覽](cmd)
+- [hyp 總覽](hyp-cli.md)
+- [hyp new](hyp-new.md)
+- [hyp api](hyp-api.md)
+- [hyp run](hyp-run.md)
+- [hyp restart](hyp-restart.md)
+- [hyp generate](hyp-generate.md)
+- [hyp migrate](hyp-migrate.md)
+- [hyp context](hyp-context.md)
+- [hyp ai-rules](hyp-ai-rules.md)
+- [hyp chkcomment](hyp-chkcomment.md)
+- [hyp impact](hyp-impact.md)
+- [hyp docker](hyp-docker.md)
+- [hyp health](hyp-health.md)
+- [hyp version](hyp-version.md)
+- [hyp difflog](hyp-difflog.md)
+- [cmd 概覽](cmd.md)
 
 **設計文件**
 - [背景故事](docs\zh_tw\Story)
