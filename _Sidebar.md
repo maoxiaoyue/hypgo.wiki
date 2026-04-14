@@ -43,68 +43,60 @@
 - [hyp health](hyp-health.md)
 - [hyp version](hyp-version.md)
 - [hyp difflog](hyp-difflog.md)
-- [cmd 概覽](cmd.md)
 
 **設計文件**
-- [背景故事](docs\zh_tw\Story)
-- [理論基礎](docs\zh_tw\theory)
-- [設計建議](docs\zh_tw\suggestion)
-- [Schema 使用方式](docs\zh_tw\how_to_schema)
-- [Input / Output](docs\zh_tw\input_output)
-- [Manifest 說明](docs\zh_tw\manifest)
-
-**版本歷史**
-- [v0.4 (2025-11-04)](docs/zh_tw/v0.4.20251104)
-- [v0.1 (2025-09-03)](docs/zh_tw/0.1.20250903)
-- [v0.1 (2025-08-11)](docs/zh_tw/v0.1.20250811)
-- [v0.1 (2025-07-14)](docs/zh_tw/v0.1.20250714)
+- [背景故事](Story.md)
+- [理論基礎](theory.md)
+- [設計建議](suggestion.md)
+- [Schema 使用方式](how_to_schema.md)
+- [Input / Output](input_output.md)
+- [Manifest 說明](manifest.md)
 
 ---
 
 ## English Docs
 
 **Packages**
-- [config](config_en) — Configuration
-- [context](context_en) — Request Context
-- [router](router_en) — Router
-- [server](server_en) — Server
-- [middleware](middleware_en) — Middleware
-- [websocket](websocket_en) — WebSocket
-- [hidb](hidb_en) — Database ORM
-- [logger](logger_en) — Logger
-- [json](json_en) — JSON
-- [grpc](grpc_en) — gRPC
+- [config](config_en.md) — Configuration
+- [context](context_en.md) — Request Context
+- [router](router_en.md) — Router
+- [server](server_en.md) — Server
+- [middleware](middleware_en.md) — Middleware
+- [websocket](websocket_en.md) — WebSocket
+- [hidb](hidb_en.md) — Database ORM
+- [logger](logger_en.md) — Logger
+- [json](json_en.md) — JSON
+- [grpc](grpc_en.md) — gRPC
 
 **AI Collaboration Toolchain**
-- [schema](schema_en) — Schema-first Routing
-- [manifest](manifest_en) — Project Manifest
-- [contract](contract_en) — Contract Testing
-- [errors](errors_en) — Typed Error Catalog
-- [migrate](migrate_en) — Migration Diff
-- [scaffold](scaffold_en) — Smart Scaffold
-- [airules](airules_en) — AI Rules
+- [schema](schema_en.md) — Schema-first Routing
+- [manifest](manifest_en.md) — Project Manifest
+- [contract](contract_en.md) — Contract Testing
+- [errors](errors_en.md) — Typed Error Catalog
+- [migrate](migrate_en.md) — Migration Diff
+- [scaffold](scaffold_en.md) — Smart Scaffold
+- [airules](airules_en.md) — AI Rules
 
 **CLI Commands**
-- [hyp overview](hyp-cli_en)
-- [hyp new](hyp-new_en)
-- [hyp api](hyp-api_en)
-- [hyp run](hyp-run_en)
-- [hyp restart](hyp-restart_en)
-- [hyp generate](hyp-generate_en)
-- [hyp migrate](hyp-migrate_en)
-- [hyp context](hyp-context_en)
-- [hyp ai-rules](hyp-ai-rules_en)
-- [hyp chkcomment](hyp-chkcomment_en)
-- [hyp impact](hyp-impact_en)
-- [hyp docker](hyp-docker_en)
-- [hyp health](hyp-health_en)
-- [hyp version](hyp-version_en)
-- [hyp difflog](hyp-difflog_en)
-- [cmd overview](cmd_en)
+- [hyp overview](hyp-cli_en.md)
+- [hyp new](hyp-new_en.md)
+- [hyp api](hyp-api_en.md)
+- [hyp run](hyp-run_en.md)
+- [hyp restart](hyp-restart_en.md)
+- [hyp generate](hyp-generate_en.md)
+- [hyp migrate](hyp-migrate_en.md)
+- [hyp context](hyp-context_en.md)
+- [hyp ai-rules](hyp-ai-rules_en.md)
+- [hyp chkcomment](hyp-chkcomment_en.md)
+- [hyp impact](hyp-impact_en.md)
+- [hyp docker](hyp-docker_en.md)
+- [hyp health](hyp-health_en.md)
+- [hyp version](hyp-version_en.md)
+- [hyp difflog](hyp-difflog_en.md)
 
 **Design Docs**
-- [Background Story](docs\en\Story)
-- [Theory](docs\en\theory)
-- [Suggestions](docs\en\suggestion)
-- [How to use Schema](docs\en\how_to_schema)
+- [Background Story](docs\en\Story.md)
+- [Theory](docs\en\theory.md)
+- [Suggestions](docs\en\suggestion.md)
+- [How to use Schema](docs\en\how_to_schema.md)
 
