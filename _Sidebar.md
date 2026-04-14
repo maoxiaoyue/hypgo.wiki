@@ -8,15 +8,15 @@
 
 **套件**
 - [config](config.md) — 設定
-- [context](context) — 請求上下文
-- [router](router) — 路由器
-- [server](server) — 伺服器
-- [middleware](middleware) — 中介層
-- [websocket](websocket) — WebSocket
-- [hidb](hidb) — 資料庫 ORM
-- [logger](logger) — 日誌
-- [json](json) — JSON 處理
-- [grpc](grpc) — gRPC
+- [context](context.md) — 請求上下文
+- [router](router.md) — 路由器
+- [server](server.md) — 伺服器
+- [middleware](middleware.md) — 中介層
+- [websocket](websocket.md) — WebSocket
+- [hidb](hidb.md) — 資料庫 ORM
+- [logger](logger.md) — 日誌
+- [json](json.md) — JSON 處理
+- [grpc](grpc.md) — gRPC
 
 **AI 協作工具鏈**
 - [schema](schema) — Schema-first 路由
