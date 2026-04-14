@@ -212,19 +212,31 @@ Request → Server（HTTP/1.1 / H2 / H3 自動偵測）
 ---
 
 ## 快速上手
+### Web 專案
 
 ```bash
-# 安裝
 go install github.com/maoxiaoyue/hypgo/cmd/hyp@latest
-
-# 建立專案
 hyp api myservice && cd myservice && go mod tidy
+hyp generate model user && hyp generate controller user
+hyp ai-rules    # ⚡ 必要：生成 AI 協作檔案
+```
 
-# 啟動（自動生成 .hyp/context.yaml）
-hyp run
+### CLI 專案
 
-# 生成 AI 工具配置檔
-hyp ai-rules
+```bash
+hyp new cli mytool && cd mytool && go mod tidy
+hyp generate command process
+hyp generate command export
+go run . process
+```
+
+### Desktop 桌面應用
+
+```bash
+hyp new desktop myapp && cd myapp && go mod tidy
+hyp generate view settings
+hyp generate view dashboard
+go run .
 ```
 
 ### CLI 命令速查
@@ -232,7 +244,9 @@ hyp ai-rules
 | 分類 | 命令 | 說明 |
 |------|------|------|
 | **專案** | `hyp new <name>` | 全棧專案 |
-| | `hyp api <name>` | API 專案 |
+| | `hyp new cli <name>` | CLI 工具專案 |
+| | `hyp new desktop <name>` | 桌面應用（Fyne GUI） |
+| | `hyp api <name>` | API-only 專案 |
 | | `hyp run` | 啟動（熱重載） |
 | | `hyp restart` | 零停機重啟 |
 | **AI 協作** | `hyp context` | 生成 manifest |
@@ -242,6 +256,8 @@ hyp ai-rules
 | **生成** | `hyp generate controller <name>` | 生成 controller |
 | | `hyp generate model <name>` | 生成 model |
 | | `hyp generate service <name>` | 生成 service |
+| **生成（CLI）** | `hyp generate command <name>` | Cobra 子命令 |
+| **生成（Desktop）** | `hyp generate view <name>` | Fyne GUI 視圖 |
 | **資料庫** | `hyp migrate diff` | 產生 SQL migration |
 | | `hyp migrate snapshot` | 儲存 schema 快照 |
 | **部署** | `hyp docker` | 建構 Docker 映像 |
@@ -260,6 +276,8 @@ hyp ai-rules
 | manifest | [manifest.md](manifest.md) | Project Manifest 自動生成 |
 | contract | [contract.md](contract.md) | Contract Testing 內建驗證 |
 | airules | [airules.md](airules.md) | 跨 AI 工具配置檔生成 |
+| scaffold | [scaffold.md](scaffold.md) | 智慧程式碼生成（Web + **CLI / Desktop / gRPC** `v0.8.5+`） |
+| grpc | [grpc.md](grpc.md) | gRPC Server + Interceptor `v0.8.5+` |
 | errors | [errors.md](errors.md) | Typed Error Catalog |
 | migrate | [migrate.md](migrate.md) | Migration Diff |
 | middleware | [middleware.md](middleware.md) | 中間件 |
@@ -276,7 +294,10 @@ hyp ai-rules
 | [theory.md](theory.md) | 人機協作設計模式理論 |
 | [suggestion.md](suggestion.md) | 人機協作開發實戰指南 |
 | [hyp-cli.md](hyp-cli.md) | CLI 命令完整說明 |
-
+| [hyp-difflog.md](hyp-difflog.md) | AI 變更追蹤（可開關） |
+| [how_to_schema.md](how_to_schema.md) | Schema 路由完整指南 |
+| [input_output.md](docs/zh_tw/input_output.md) | Input/Output 機制詳解 |
+| [manifest.md（原理）](manifest.md) | Manifest 原理與運作機制 |
 ---
 
 ## 技術規格
