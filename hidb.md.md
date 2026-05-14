@@ -423,42 +423,9 @@ if plugin, ok := db.GetPlugin("cassandra"); ok {
 
 ### Cassandra 插件
 
-`pkg/hidb/cassandra` 提供內建的 Cassandra/ScyllaDB 插件：
+`pkg/hidb/cassandra` 提供內建的 Cassandra 5.0+ / ScyllaDB 完整驅動封裝，包含 Fluent DDL builder、Model 對映、CRUD builder、Vector/ANN 查詢、Migration、RBAC、Schema Introspection 等功能。
 
-```go
-import "github.com/maoxiaoyue/hypgo/pkg/hidb/cassandra"
-
-cdb, err := cassandra.New(cassandra.Config{
-	Hosts:       []string{"127.0.0.1", "127.0.0.2"},
-	Keyspace:    "my_keyspace",
-	Port:        9042,
-	Consistency: "quorum",
-	Username:    "admin",
-	Password:    "secret",
-	NumConns:    2,
-})
-defer cdb.Close()
-
-// 查詢
-query := cdb.Query("SELECT * FROM users WHERE id = ?", userID)
-
-// 批次操作
-batch := cdb.Batch(gocql.LoggedBatch)
-```
-
-**Cassandra 配置選項：**
-
-| 欄位 | 說明 |
-|------|------|
-| `Hosts` | 叢集節點位址 |
-| `Keyspace` | 鍵空間名稱 |
-| `Port` | 連接埠（預設 9042） |
-| `Consistency` | 一致性等級（one, quorum, all, local_quorum 等） |
-| `Username` / `Password` | 認證資訊 |
-| `ConnectTimeout` / `Timeout` | 連線與查詢逾時 |
-| `NumConns` | 每節點連線數 |
-| `MaxPreparedStmts` | 預備語句快取上限 |
-| `ProtoVersion` | CQL 協議版本 |
+詳細文檔請參閱 **[hidb.cassandra](hidb.cassandra.md)**。
 
 ## 健康檢查與生命週期
 
