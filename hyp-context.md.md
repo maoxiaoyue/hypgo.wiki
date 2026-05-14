@@ -87,4 +87,4 @@ hyp context --llm config/llm.yaml -o .hyp/manifest.yaml
 ## 詳細文檔
 
 - [manifest.md（套件文檔）](manifest.md)
-- [manifest.md（原理詳解）](docs/zh_tw/manifest.md)
+- [manifest.md（原理詳解）](docs\zh_tw\manifest.md)
