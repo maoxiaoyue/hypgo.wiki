@@ -14,10 +14,61 @@ go install github.com/maoxiaoyue/hypgo/cmd/hyp@latest
 
 ## 可用指令
 
-### `hyp new [project-name]`
-建立一個包含完整資料夾結構（controllers, models, services 以及 welcome HTML 頁面）的全新 HypGo 專案。
+### `hyp new [type] [project-name]`
+建立新的 HypGo 專案。支援多種專案類型：
 
-- **範例**: `hyp new myapp`
+- **`hyp new <name>`** — 全棧 Web 專案（預設，含前端模板）
+- **`hyp new web <name>`** — 同上（明確指定 Web 類型）
+- **`hyp new cli <name>`** — CLI 工具專案（Cobra 命令列架構）
+- **`hyp new desktop <name>`** — 桌面應用專案（Fyne 原生 GUI）
+
+#### Web 專案（預設）
+```bash
+hyp new myapp
+# 或
+hyp new web myapp
+```
+生成 MVC 結構：`app/controllers/`、`app/routers/`、`app/models/`、`app/services/`、`static/`、`templates/`
+
+#### CLI 專案
+```bash
+hyp new cli mytool
+```
+生成 CLI 結構：
+```
+mytool/
+├── app/
+│   ├── commands/      ← Cobra 子命令
+│   │   └── root.go
+│   ├── models/        ← 共用資料結構
+│   ├── services/      ← 共用業務邏輯
+│   └── config/
+│       └── config.yaml
+├── main.go
+└── go.mod
+```
+後續新增子命令：`hyp generate command process`
+
+#### Desktop 專案
+```bash
+hyp new desktop myapp
+```
+生成 Desktop 結構：
+```
+myapp/
+├── app/
+│   ├── views/         ← Fyne GUI 視圖
+│   │   └── main_view.go
+│   ├── models/        ← 共用資料結構
+│   ├── services/      ← 共用業務邏輯
+│   └── config/
+│       └── config.yaml
+├── main.go            ← Fyne app + window
+└── go.mod
+```
+後續新增視圖：`hyp generate view settings`
+
+**注意**：Fyne 需要 C 編譯器（gcc）。Windows 可安裝 MSYS2 或 TDM-GCC。
 
 ### `hyp api [project-name]`
 建立一個僅有 API 結構的專案，不包含處理靜態檔案與樣板的設定。
@@ -40,11 +91,26 @@ go install github.com/maoxiaoyue/hypgo/cmd/hyp@latest
 - **範例**: `hyp docker`
 
 ### `hyp generate [type] [name]`
-自動生成 boilerplate 的模板程式碼。支援的 `[type]` 包含 controllers, models, 或是 services 等。
+自動生成遵循 HypGo 慣例的程式碼。支援的 `[type]`：
 
-- **範例**:
-  - `hyp generate controller user`
-  - `hyp generate model order`
+| 類型 | 說明 | 產出檔案 |
+|------|------|---------|
+| `controller` | Handler + Schema 路由 + Middleware | `app/controllers/` + `app/routers/` |
+| `model` | Bun ORM Model + Req/Resp struct | `app/models/` |
+| `service` | 業務邏輯 + Error Catalog | `app/services/` |
+| `command` | CLI 子命令（Cobra） | `app/commands/` |
+| `view` | Desktop GUI 視圖（Fyne） | `app/views/` |
+
+- **Web 專案範例**:
+  - `hyp generate controller user` — 生成 controller + router（含 Schema Input/Output）
+  - `hyp generate model order` — 生成 Model + CreateOrderReq + OrderResp + OrderListResp
+  - `hyp generate service payment` — 生成 Service + Error Catalog
+- **CLI 專案範例**:
+  - `hyp generate command process` — 生成 Cobra 子命令
+  - `hyp generate command export` — 生成另一個子命令
+- **Desktop 專案範例**:
+  - `hyp generate view settings` — 生成 Fyne GUI 設定畫面
+  - `hyp generate view dashboard` — 生成 Fyne GUI 儀表板
 
 ### `hyp context`
 生成專案 manifest（YAML/JSON），描述路由、設定、schema metadata，供 AI 協作使用。
