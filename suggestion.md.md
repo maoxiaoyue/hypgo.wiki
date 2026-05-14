@@ -1,7 +1,7 @@
 # 人機協作開發實戰指南
 
 > HypGo Framework — AI-Human Collaborative Development Guide
-> 版本：0.8.1 | 2026-03
+> 版本：0.8.0 | 2026-03
 
 ---
 
