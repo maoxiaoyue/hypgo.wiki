@@ -1,7 +1,7 @@
 # AI-Human Collaborative Design Patterns: Theory and Vision
 
 > HypGo Framework — AI-Human Collaborative Design Patterns
-> Version: 0.8.0 | April 2026
+> Version: 0.8.0 | March 2026
 
 ---
 
