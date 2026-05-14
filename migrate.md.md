@@ -181,11 +181,3 @@ pkg/migrate/
 ├── generator.go    GenerateSQL() — ChangeSet → SQL（pg/mysql）
 └── migrate_test.go 22 個單元測試
 ```
-
-## 測試
-
-```bash
-go test ./pkg/migrate/... -v
-```
-
-涵蓋：Registry、Scanner（User/Post/非 struct）、toSnakeCase、Diff（AddTable/DropTable/AddColumn/DropColumn/AlterColumn/NoChanges）、SQL Generator（Postgres/MySQL/AutoIncrement/DropTable/Empty）、Snapshot（Save/Load/不存在/JSON）、完整工作流程整合測試。
