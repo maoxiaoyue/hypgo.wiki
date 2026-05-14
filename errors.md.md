@@ -142,8 +142,3 @@ pkg/errors/
 └── catalog_test.go  19 個單元測試
 ```
 
-## 測試
-
-```bash
-go test ./pkg/errors/... -v
-```
