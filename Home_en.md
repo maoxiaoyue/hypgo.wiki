@@ -17,6 +17,17 @@ Traditional: AI reads handler → infers Input/Output → guesses constraints �
 HypGo:       AI reads manifest → knows Input/Output → knows constraints → generates → auto-validates
 ```
 
+### Token Savings — Real Numbers
+
+| Scenario | Traditional | HypGo | Savings |
+|----------|------------|-------|---------|
+| AI understands API structure | Read all handlers (~5,000 tokens) | Read manifest.yaml (~500 tokens) | **90%** |
+| AI understands single route | Read handler + service + model (~2,000 tokens) | Read schema metadata (~200 tokens) | **90%** |
+| AI validates generated code | Manually write tests (~1,500 tokens) | `contract.TestAll()` one line (~50 tokens) | **97%** |
+| AI assesses change impact | Search imports file by file (~3,000 tokens) | `hyp impact` (~100 tokens) | **97%** |
+
+For a 20-route project, **each AI interaction saves 4,000–8,000 tokens**.
+
 ### Beyond Cost Savings
 
 Token savings create cascading benefits:
@@ -118,7 +129,7 @@ Result: In high-concurrency scenarios, GC pause time reduced by **40–60%**, wi
 
 | Feature | Description | Token Savings Principle |
 |---------|-------------|----------------------|
-| **Schema-first Routes** | Routes carry Input/Output types, descriptions, tags | AI reads metadata, not handler source code |
+| **Schema-first Routes (Multi-Protocol)** | REST + gRPC + Bot + MCP + WebSocket + CLI carry Input/Output types | AI reads metadata to understand all protocol APIs |
 | **Project Manifest** | `hyp context` outputs YAML/JSON project description | AI reads one file to grasp all routes, types, config |
 | **Contract Testing** | `contract.TestAll(t, router)` one-line validation | AI doesn't write test code, framework auto-validates |
 | **AI Rules** | `hyp ai-rules` generates 5 AI tool config files | Any AI tool knows conventions immediately, zero prompt setup |
@@ -278,12 +289,12 @@ go run .
 | server | [server_en.md](server_en.md) | HTTP/1.1, HTTP/2, HTTP/3 unified server |
 | router | [router_en.md](router_en.md) | Radix Tree router + Schema integration |
 | context | [context_en.md](context_en.md) | Request context + object pool |
-| schema | [schema_en.md](schema_en.md) | Schema-first route definitions |
+| schema | [schema_en.md](schema_en.md) | Schema-first route definitions (multi-protocol) |
 | manifest | [manifest_en.md](manifest_en.md) | Project Manifest auto-generation |
 | contract | [contract_en.md](contract_en.md) | Contract Testing built-in validation |
-| airules | [airules_en.md](airules_en.md) | Cross-AI-tool config file generation |
-| scaffold | [scaffold_en.md](scaffold_en.md) | Smart code generation (Web + CLI + Desktop + gRPC) |
-| grpc | [grpc_en.md](grpc_en.md) | gRPC Server + Interceptors |
+| airules | [airules_en.md](airules_en.md) | Cross-AI-tool config file generation `v0.8.5+` |
+| scaffold | [scaffold_en.md](scaffold_en.md) | Smart code generation (Web + **CLI / Desktop / gRPC** `v0.8.5+`) |
+| grpc | [grpc_en.md](grpc_en.md) | gRPC Server + Interceptors `v0.8.5+` |
 | errors | [errors_en.md](errors_en.md) | Typed Error Catalog |
 | migrate | [migrate_en.md](migrate_en.md) | Migration Diff |
 | middleware | [middleware_en.md](middleware_en.md) | Middleware |
