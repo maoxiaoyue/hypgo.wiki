@@ -4,9 +4,17 @@
 
 ---
 
+## Background and Goals
+
+Early in development, my original focus was QUIC (HTTP/3) as the primary feature. But the AI tooling landscape shifted significantly through 2026, so I adjusted direction toward a development experience that makes **AI-human collaboration more efficient**.
+
+In AI-assisted development, a common challenge is that AI tools spend large amounts of tokens just trying to understand a project. In traditional frameworks, AI typically has to read handlers, services, and models scattered across many files before it can infer API structure and business constraints — consuming tokens and creating opportunities for misunderstanding.
+
 ## What Problem Does This Framework Solve?
 
 In AI-assisted development, the biggest bottleneck isn't AI intelligence — it's that **AI has to spend massive tokens "understanding" your project every time**.
+
+Saving tokens requires human assistance.
 
 A project with 50 routes requires AI to read all handlers to understand the API structure, potentially consuming 15,000+ tokens — spent on "understanding" rather than "producing." Moreover, AI inferring behavior from scattered code is a lossy process: it may miss middleware side effects, misunderstand naming conventions, or be unaware of business constraints.
 
@@ -16,17 +24,6 @@ A project with 50 routes requires AI to read all handlers to understand the API 
 Traditional: AI reads handler → infers Input/Output → guesses constraints → generates → manual test
 HypGo:       AI reads manifest → knows Input/Output → knows constraints → generates → auto-validates
 ```
-
-### Token Savings — Real Numbers
-
-| Scenario | Traditional | HypGo | Savings |
-|----------|------------|-------|---------|
-| AI understands API structure | Read all handlers (~5,000 tokens) | Read manifest.yaml (~500 tokens) | **90%** |
-| AI understands single route | Read handler + service + model (~2,000 tokens) | Read schema metadata (~200 tokens) | **90%** |
-| AI validates generated code | Manually write tests (~1,500 tokens) | `contract.TestAll()` one line (~50 tokens) | **97%** |
-| AI assesses change impact | Search imports file by file (~3,000 tokens) | `hyp impact` (~100 tokens) | **97%** |
-
-For a 20-route project, **each AI interaction saves 4,000–8,000 tokens**.
 
 ### Beyond Cost Savings
 
@@ -129,8 +126,8 @@ Result: In high-concurrency scenarios, GC pause time reduced by **40–60%**, wi
 
 | Feature | Description | Token Savings Principle |
 |---------|-------------|----------------------|
-| **Schema-first Routes (Multi-Protocol)** | REST + gRPC + Bot + MCP + WebSocket + CLI carry Input/Output types | AI reads metadata to understand all protocol APIs |
-| **Project Manifest** | `hyp context` outputs YAML/JSON project description | AI reads one file to grasp all routes, types, config |
+| **[Schema-first](how_to_schema.md) Routes** | Routes carry [Input/Output](docs/en/input_output.md) types, descriptions, tags | AI reads metadata, no need to read handler source |
+| **[Project Manifest](manifest_en.md)** | `hyp context` outputs YAML/JSON project description | AI reads one file to grasp all routes, types, config |
 | **Contract Testing** | `contract.TestAll(t, router)` one-line validation | AI doesn't write test code, framework auto-validates |
 | **AI Rules** | `hyp ai-rules` generates 5 AI tool config files | Any AI tool knows conventions immediately, zero prompt setup |
 | **Typed Error Catalog** | `errors.Define("E1001", 404, "Not found")` | AI uses predefined error codes, doesn't invent ad-hoc ones |
@@ -155,7 +152,7 @@ Result: In high-concurrency scenarios, GC pause time reduced by **40–60%**, wi
 
 | Feature | Description |
 |---------|-------------|
-| Bun ORM | MySQL / PostgreSQL / TiDB read-write splitting (lock-free round-robin) |
+| Extending from Bun | MySQL / PostgreSQL / TiDB read-write splitting (lock-free round-robin) |
 | Redis / KeyDB | 35 high-level methods (KV, Hash, List, Set, ZSet, Pub/Sub, Pipeline) |
 | Cassandra Plugin | Dynamic loading |
 
@@ -185,7 +182,6 @@ hypgo/workspace/
     ├── manifest/      Project Manifest auto-generation
     ├── contract/      Contract Testing built-in validation
     ├── airules/       Cross-AI-tool config file generation
-    ├── grpc/          gRPC Server + Interceptors
     ├── errors/        Typed Error Catalog
     ├── migrate/       Migration Diff (SQL auto-generation)
     ├── annotation/    Annotation Protocol
@@ -224,7 +220,7 @@ Request → Server (HTTP/1.1 / H2 / H3 auto-detect)
 go install github.com/maoxiaoyue/hypgo/cmd/hyp@latest
 hyp api myservice && cd myservice && go mod tidy
 hyp generate model user && hyp generate controller user
-hyp ai-rules    # Essential: generate AI collaboration files
+hyp ai-rules    # ⚡ Essential: generate AI collaboration files
 ```
 
 ### CLI Project
@@ -245,14 +241,6 @@ hyp generate view dashboard
 go run .
 ```
 
-### gRPC Microservice
-
-```bash
-hyp new grpc userservice && cd userservice && go mod tidy
-make proto
-go run .
-```
-
 ### CLI Command Quick Reference
 
 | Category | Command | Description |
@@ -260,21 +248,18 @@ go run .
 | **Project** | `hyp new <name>` | Full-stack web project |
 | | `hyp new cli <name>` | CLI tool project |
 | | `hyp new desktop <name>` | Desktop app (Fyne GUI) |
-| | `hyp new grpc <name>` | gRPC microservice |
 | | `hyp api <name>` | API-only project |
 | | `hyp run` | Start (hot reload) |
 | | `hyp restart` | Zero-downtime restart |
 | **AI Collaboration** | `hyp context` | Generate manifest |
-| | `hyp ai-rules` | Generate AI tool config files (**essential**) |
+| | `hyp ai-rules` | Generate AI tool config files |
 | | `hyp chkcomment <file>` | Comment check |
 | | `hyp impact <file>` | Change impact analysis |
-| | `hyp diff-log` | AI change tracking (toggleable) |
-| **Generate (Web)** | `hyp generate controller <name>` | Controller + Router + Middleware |
-| | `hyp generate model <name>` | Model + Req/Resp structs |
-| | `hyp generate service <name>` | Service + Error Catalog |
+| **Generate** | `hyp generate controller <name>` | Generate controller |
+| | `hyp generate model <name>` | Generate model |
+| | `hyp generate service <name>` | Generate service |
 | **Generate (CLI)** | `hyp generate command <name>` | Cobra subcommand |
 | **Generate (Desktop)** | `hyp generate view <name>` | Fyne GUI view |
-| **Generate (gRPC)** | `hyp generate proto <name>` | Protobuf + gRPC server |
 | **Database** | `hyp migrate diff` | Generate SQL migration |
 | | `hyp migrate snapshot` | Save schema snapshot |
 | **Deployment** | `hyp docker` | Build Docker image |
@@ -314,6 +299,7 @@ go run .
 | [hyp-difflog_en.md](hyp-difflog_en.md) | AI Change Tracking (toggleable) |
 | [how_to_schema.md](docs/en/how_to_schema.md) | Schema Routes Complete Guide |
 | [input_output.md](docs/en/input_output.md) | Input/Output Mechanism Deep Dive |
+| [manifest_en.md](manifest_en.md) | Manifest internals and mechanics |
 
 ---
 
@@ -324,9 +310,10 @@ go run .
 | Language | Go 1.24+ |
 | Module Path | `github.com/maoxiaoyue/hypgo` |
 | Protocols | HTTP/1.1, HTTP/2, HTTP/3 (QUIC) |
-| ORM | Bun |
+| ORM | extending from Bun |
 | Config | YAML (Viper) |
 | License | MIT |
+| Tests | 354 tests, 21 packages, 0 failures |
 
 ---
 
@@ -335,14 +322,14 @@ go run .
 ```bash
 git clone https://github.com/maoxiaoyue/hypgo.git && cd hypgo
 go mod tidy
-go test ./pkg/... -v
-go vet ./pkg/...
+go test ./pkg/... -v    # 354 tests
+go vet ./pkg/...        # zero warnings
 ```
 
 | Branch | Purpose |
 |--------|---------|
-| `main` | Stable releases |
-| `dev_YYYYMMDD_NAME` | Feature development |
+| `main` | Latest release |
+| `dev_YYYYMMDD` | Feature development |
 
 Commit convention: `feat:` / `fix:` / `refactor:` / `test:` / `docs:`
 
