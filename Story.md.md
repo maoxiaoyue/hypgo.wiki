@@ -79,6 +79,8 @@ server:
 
 AI 工具（Copilot、Cursor、Codex、Gemini CLI）已經成為現代開發者的日常夥伴。但它們面臨一個根本困境：**它們不知道你的專案在做什麼**。
 
+幻覺率、debug找不到問題癥結、改版的時候需求在哪? 改第二個bug後...第一個bug又再出現，這些問題變成Vibe Coding的開發者的日常。
+
 每次對話，AI 都需要重新閱讀數千行程式碼才能理解 API 合約；它看不出哪些 package 是共享的、改動它會影響多少測試；它不知道哪個路由接受什麼輸入、回傳什麼格式。開發者不得不花大量 tokens 反覆「教」AI 基礎知識，而不是讓它真正幫你解決問題。
 
 ### HypGo 的答案：Schema-first + Manifest + AI Rules
