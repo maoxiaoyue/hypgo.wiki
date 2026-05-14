@@ -14,7 +14,7 @@
 - [middleware](middleware.md) — 中介層
 - [websocket](websocket.md) — WebSocket
 - [hidb](hidb.md) — 資料庫 ORM
--- [hidb/cassandra](hidb.cassandra.md) — Cassandra
+- [hidb/cassandra](hidb.cassandra.md) — Cassandra
 - [logger](logger.md) — 日誌
 - [json](json.md) — JSON 處理
 - [grpc](grpc.md) — gRPC
