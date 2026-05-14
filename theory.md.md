@@ -1,7 +1,7 @@
 # 人機協作設計模式：理論與構想
 
 > HypGo Framework — AI-Human Collaborative Design Patterns
-> 版本：0.8.0 | 2026-04
+> 版本：0.8.0 | 2026-03
 
 ---
 
