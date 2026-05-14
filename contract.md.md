@@ -120,13 +120,34 @@ r.Schema(schema.Route{
 
 若 `ExpectStatus > 0`，驗證回應狀態碼是否匹配。
 
+
 ### Body 精確比對
 
 若 `ExpectBody` 非空，去除首尾空白後精確比對回應 body。
 
-## 自動測試生成（TestAll）
+## 多協議支援
 
-`TestAll` 內部使用以下策略自動生成測試案例：
+`TestAll` 自動區分協議：
+
+| 協議 | 行為 |
+|------|------|
+| REST（`Protocol` 為空或 `"rest"`） | 發送 HTTP 請求，驗證 Input/Output 和狀態碼 |
+| gRPC / Bot / MCP / WebSocket / CLI | 驗證 schema 定義完整性（Command 非空、Summary 非空、型別名稱已填入） |
+
+```go
+// 混合多協議的 TestAll
+schema.RegisterGRPC("UserService/CreateUser", "Create user", req, resp)
+schema.RegisterBot("/start", "Start the bot", nil, WelcomeMsg{})
+
+contract.TestAll(t, router)
+// → REST 路由：完整 HTTP 測試
+// → gRPC 路由：驗證 schema 完整性
+// → Bot 路由：驗證 schema 完整性
+```
+
+## 自動測試生成（TestAll — REST）
+
+`TestAll` 對 REST 路由使用以下策略自動生成測試案例：
 
 ### 路徑參數解析
 
@@ -287,11 +308,3 @@ Schema-first 路由          Contract Testing
 ```
 
 不使用 `Schema()` 註冊的路由無法進行 schema 驗證，但仍可使用 `TestRoute()` 檢查狀態碼。
-
-## 測試
-
-```bash
-go test ./pkg/contract/... -v
-```
-
-涵蓋：基本測試、schema 驗證、body 比對、query 參數、自訂標頭、404、TestAll 自動測試、TestRoute、validateResponse（正向/缺欄位/空 body/nil type/optional）、validateRequest、generateTestCase、路徑解析、狀態碼推測。
