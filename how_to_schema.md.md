@@ -241,11 +241,3 @@ pkg/schema ← 僅依賴 pkg/context（HandlerFunc 型別）
 ```
 
 `SchemaRegistrar` 介面由 schema 定義，Router 和 Group 實作，避免迴圈依賴。
-
-## 測試
-
-```bash
-go test ./pkg/schema/... -v
-```
-
-涵蓋：TypeName、FieldsOf、ValidateJSON、GenerateZeroJSON、Registry CRUD、SchemaRoute builder、goTypeToSchemaType。
