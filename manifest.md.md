@@ -145,13 +145,21 @@ type Manifest struct {
 }
 ```
 
-### RouteManifest
+### RouteManifest（支援多協議）
 
 ```go
 type RouteManifest struct {
+    // 多協議支援
+    Protocol     string         // "rest", "grpc", "bot", "mcp", "websocket", "cli"
+    Command      string         // 非 REST 命令標識
+    Platform     string         // bot 專用平台（telegram, line, discord...）
+
+    // REST 欄位
     Method       string         // HTTP 方法
     Path         string         // 路由路徑
     HandlerNames []string       // handler 函式名（透過 runtime 反射）
+
+    // 共用 metadata
     Summary      string         // 路由描述（來自 schema）
     Description  string         // 詳細描述（來自 schema）
     Tags         []string       // 分類標籤（來自 schema）
@@ -160,6 +168,8 @@ type RouteManifest struct {
     Responses    map[int]string // 狀態碼 → 描述（來自 schema）
 }
 ```
+
+Manifest 同時包含 REST 和非 REST 路由，AI 讀一個 manifest 就能理解所有協議的 API。
 
 ## 資料來源
 
@@ -203,14 +213,128 @@ manifest.SaveToFile(path, m, "yaml")
 manifest.SaveToFile(path, m, "json")
 ```
 
+## LLM 智慧增強
+
+> **`v0.8.5+`** Manifest 智慧增強（Layer 2 LLM 增強、`llm.yaml` 配置）為 v0.8.5 新增功能。v0.8.1 的 Manifest 僅含 Layer 1 純 Go 推斷。
+
+Manifest 支援兩層增強機制，自動填充 Summary、Tags、Description 等欄位：
+
+### Layer 1：純 Go 推斷（預設，零成本）
+
+從 handler 名稱和路徑自動推斷，不需任何外部依賴：
+
+```go
+// handler 名 → Summary
+"(*UserController).Create" → "Create User"
+
+// 路徑 → Tags
+"/api/users/:id" → ["users"]
+```
+
+### Layer 2：LLM 增強（可選，需配置）
+
+透過 `config/llm.yaml` 啟用，支援三種模式：
+
+| 模式 | 說明 | 適用場景 |
+|------|------|---------|
+| `ollama` | 連接本地 Ollama | 開發環境，零費用 |
+| `api` | OpenAI / Anthropic / Gemini | 正式環境，最高品質 |
+| `rag` | 向量資料庫 + embedding + LLM | 大型專案，最精確 |
+
+### 使用方式
+
+#### 1. 建立配置檔 `config/llm.yaml`
+
+```yaml
+# 最簡配置 — 連接本地 Ollama
+mode: ollama
+ollama:
+  model: llama3
+```
+
+```yaml
+# API 模式 — 使用 OpenAI
+mode: api
+api:
+  provider: openai
+  model: gpt-4o-mini
+  api_key: "${OPENAI_API_KEY}"    # 支援環境變數
+```
+
+```yaml
+# RAG 模式 — 向量檢索 + LLM 生成
+mode: rag
+rag:
+  embedding_model: nomic-embed-text
+  vector_store: chroma
+  vector_store_url: "http://localhost:8000"
+  collection: my_codebase
+  generator_model: llama3
+```
+
+#### 2. 從程式碼使用
+
+```go
+// 載入 LLM 配置
+llmCfg, err := config.LoadLLMConfig("config/llm.yaml")
+
+// 建立帶 LLM 增強的 Collector
+c, err := manifest.NewCollectorWithLLM(myRouter, myConfig, llmCfg)
+m := c.Collect()
+```
+
+#### 3. 從 CLI 使用
+
+```bash
+# 自動偵測 config/llm.yaml 或 .hyp/llm.yaml
+hyp context
+
+# 指定配置檔
+hyp context --llm config/llm.yaml
+
+# 搭配輸出選項
+hyp context --llm config/llm.yaml -o .hyp/manifest.yaml -f yaml
+```
+
+### 模式對照：精確度 vs 成本
+
+```
+mode: none     ┃ 零成本   ┃ ★★☆ 基礎推斷
+mode: ollama   ┃ 零費用   ┃ ★★★ 本地模型生成
+mode: api      ┃ 按量付費 ┃ ★★★★ 雲端模型生成
+mode: rag      ┃ 按量付費 ┃ ★★★★★ 結合程式碼上下文
+```
+
+### 安全設計
+
+- `api_key` 支援 `${ENV_VAR}` 語法，避免明文存入配置檔
+- Manifest 輸出不包含 LLM 配置（不洩漏 API key）
+- LLM 回應做 sanitize，防止注入不預期內容
+- Ollama 預設只連 `localhost`，不暴露到外網
+
+### EnrichConfig 完整設定
+
+```go
+cfg := manifest.EnrichConfig{
+    InferSummary:  true,           // 從 handler 名推斷 Summary
+    InferTags:     true,           // 從路徑推斷 Tags
+    IncludeFields: true,           // 包含 InputFields/OutputFields
+    LLMEnricher:   myLLMEnricher,  // LLM 增強器（可選）
+}
+c := manifest.NewCollectorWithEnrich(router, config, cfg)
+```
+
 ## 架構
 
 ```
 pkg/manifest/
-├── manifest.go      Manifest、ServerInfo、RouteManifest、DatabaseInfo 型別
-├── collector.go     Collector：從 Router + Config + Schema Registry 收集
-├── writer.go        WriteYAML、WriteJSON、SaveToFile 輸出
-└── manifest_test.go 8 個單元測試
+├── manifest.go          Manifest、ServerInfo、RouteManifest、DatabaseInfo 型別
+├── collector.go         Collector：從 Router + Config + Schema Registry 收集
+├── enricher.go          EnrichConfig、純 Go 推斷邏輯、LLMEnricher 介面
+├── llm_enricher.go      OllamaEnricher、APIEnricher、RAGEnricher 實作
+├── writer.go            WriteYAML、WriteJSON、SaveToFile 輸出
+├── manifest_test.go     Collector + Writer 測試
+└── llm_enricher_test.go LLM Enricher 測試（含 httptest 模擬）
 ```
 
 ### 依賴關係
@@ -236,11 +360,3 @@ sync.SyncSafe()  // 失敗不 panic，僅 log warning
 - **原子寫入**：temp file + `os.Rename()` 防止中途損壞
 - **安全**：不包含密碼、token、DSN 等敏感資訊
 - **零配置**：Server 啟動即同步，無需手動操作
-
-## 測試
-
-```bash
-go test ./pkg/manifest/... -v
-```
-
-涵蓋：Collector.Collect()、路由收集、schema 整合、Database 收集、nil config 處理、YAML/JSON 輸出、Group schema 整合。
