@@ -970,11 +970,3 @@ func bootstrap(ctx context.Context) {
     os.WriteFile("schema.json", mustJSON(schema), 0644)
 }
 ```
-
----
-
-## 參考
-
-- 檔案位置：`workspace/pkg/hidb/cassandra/`
-- 相依：`github.com/gocql/gocql v1.7.0`
-- 測試：`go test ./pkg/hidb/cassandra/... -count=1`
