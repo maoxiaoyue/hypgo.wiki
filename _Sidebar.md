@@ -65,6 +65,7 @@
 - [middleware](middleware_en.md) — Middleware
 - [websocket](websocket_en.md) — WebSocket
 - [hidb](hidb_en.md) — Database ORM
+- [hidb/cassandra](hidb.cassandra_en.md) - Cassandra 5.0
 - [logger](logger_en.md) — Logger
 - [json](json_en.md) — JSON
 - [grpc](grpc_en.md) — gRPC
