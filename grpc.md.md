@@ -240,11 +240,3 @@ go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
 # 偵錯工具（可選）
 go install github.com/fullstorydev/grpcurl/cmd/grpcurl@latest
 ```
-
-## 測試
-
-```bash
-# 啟動 server 後，用 grpcurl 測試
-grpcurl -plaintext localhost:9090 list
-grpcurl -plaintext -d '{"name":"test"}' localhost:9090 userservicepb.UserserviceService/CreateUserservice
-```
