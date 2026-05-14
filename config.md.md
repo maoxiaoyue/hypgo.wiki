@@ -69,3 +69,106 @@ logger:
 - Read/Write Timeout 為 `10` / `10`
 - Logger `level` 為 `info`
 - DB MaxIdle/Open Conns 等也有內建預設參考
+
+
+## LLM 配置 (`llm.yaml`)
+
+> **`v0.8.5+`** `LLMConfig` 與 `llm.yaml` 為 v0.8.5 新增功能，v0.8.1 版本不包含。
+
+HypGo 提供獨立的 LLM 配置檔，用於控制 Manifest 智慧增強功能。放置於 `config/llm.yaml` 或 `.hyp/llm.yaml`。
+
+### 配置結構
+
+```go
+type LLMConfig struct {
+    Mode   string       `yaml:"mode"`    // "none", "rag", "ollama", "api"
+    RAG    RAGConfig    `yaml:"rag"`     // mode=rag 時使用
+    Ollama OllamaConfig `yaml:"ollama"`  // mode=ollama 時使用
+    API    APIConfig    `yaml:"api"`     // mode=api 時使用
+}
+```
+
+### 四種模式
+
+| 模式 | 說明 | 成本 |
+|------|------|------|
+| `none` | 不使用 LLM，只做純 Go 推斷（預設） | 零 |
+| `ollama` | 連接本地 Ollama 伺服器 | 零（本地運算） |
+| `api` | 連接遠端 API（OpenAI / Anthropic / Gemini） | 按量付費 |
+| `rag` | 向量資料庫 + embedding + LLM 生成 | 按量付費 |
+
+### Ollama 配置
+
+```yaml
+mode: ollama
+ollama:
+  url: "http://localhost:11434"    # 預設值
+  model: "llama3"                  # 必填
+  timeout: 30                      # 秒（預設 30）
+  max_tokens: 256                  # 預設 256
+```
+
+### API 配置
+
+支援 4 種 provider：`openai`、`anthropic`、`gemini`、`custom`。
+
+```yaml
+mode: api
+api:
+  provider: "openai"               # 必填
+  model: "gpt-4o-mini"             # 必填
+  api_key: "${OPENAI_API_KEY}"     # 必填（支援 ${ENV_VAR}）
+  base_url: ""                     # 各 provider 有預設值
+  timeout: 30                      # 秒（預設 30）
+  max_tokens: 256                  # 預設 256
+```
+
+**Provider 預設 BaseURL：**
+
+| Provider | 預設 BaseURL |
+|----------|-------------|
+| `openai` | `https://api.openai.com/v1` |
+| `anthropic` | `https://api.anthropic.com/v1` |
+| `gemini` | `https://generativelanguage.googleapis.com/v1beta` |
+| `custom` | 必須手動設定 |
+
+### RAG 配置
+
+```yaml
+mode: rag
+rag:
+  embedding_model: "nomic-embed-text"       # 必填
+  embedding_url: "http://localhost:11434"    # 預設 Ollama
+  vector_store: "chroma"                    # 必填：chroma/qdrant/milvus/faiss
+  vector_store_url: "http://localhost:8000"  # 必填
+  collection: "my_codebase"                 # 集合名稱
+  top_k: 5                                  # 檢索數量（預設 5）
+  generator_model: "llama3"                 # 必填
+  generator_url: "http://localhost:11434"    # 預設 Ollama
+```
+
+### 載入方式
+
+```go
+// 從指定路徑載入（檔案不存在時回傳 mode=none 預設值）
+cfg, err := config.LoadLLMConfig("config/llm.yaml")
+
+// 空路徑 → mode=none
+cfg, err := config.LoadLLMConfig("")
+
+// 檢查是否啟用
+if cfg.IsEnabled() {
+    // mode != "none"
+}
+```
+
+### 安全設計
+
+- **API Key 環境變數**：`api_key` 支援 `${ENV_VAR}` 語法，避免明文存入 YAML
+- **Manifest 安全**：LLM 配置不會出現在 Manifest 輸出中
+- **回應 Sanitize**：LLM 回覆經過清理，移除潛在 HTML/script 標籤，限制長度 500 字元
+- **本地優先**：Ollama 預設只連 `localhost`
+
+### 範例配置檔
+
+完整範例見 `pkg/config/llm_example.yaml`。
