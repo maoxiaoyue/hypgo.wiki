@@ -32,48 +32,8 @@ The complex underlying processes are encapsulated, allowing you to confidently a
 
 ---
 
-## 2. From "Lightweight" to "Just Right": Say Goodbye to Analysis Paralysis
 
-Many frameworks pride themselves on being "lightweight," which is certainly appealing at first. But "lightweight" often means "empty." When you need to handle databases, configurations, validation, logging, and other real-world business requirements, you are immediately thrown into an "ocean of choices":
-
-- For logging, should I use `logrus`, `zap`, or `zerolog`?
-- For an ORM, should I choose `GORM`, `sqlx`, or `ent`? How do they interact with the framework's Context?
-- For configuration management, should I use `Viper` or native flags?
-
-This model shifts the heavy responsibility of architectural integration entirely onto the developer.
-
-### HypGo chooses a different path: curated solutions, deeply integrated with AI.
-
-- **Logging**: Built-in structured logging, automatically bound to the request lifecycle — every log line includes a Request-ID.
-- **Configuration**: Powerful config module that reads from files and environment variables, available via dependency injection.
-- **Database**: Seamless Bun ORM integration, `*bun.DB` directly from Context, automatic transaction management; plus a full Redis/KeyDB high-level wrapper and complete Cassandra 5.0 driver.
-- **Multi-Protocol Schema**: REST, gRPC, Bot, MCP, WebSocket, and CLI — all six protocols managed in a single Schema Registry, with one Manifest covering all APIs.
-
-Use the built-in solutions for out-of-the-box convenience, or swap them out if needed. The goal is to eliminate unnecessary decision fatigue.
-
----
-
-## 3. Building a Seamless Development Experience
-
-A lack of integration is the inevitable result of the first two problems. When you manually piece together logging, routing, ORM, and configuration modules, they remain disconnected:
-
-- Your ORM is unaware of the request timeout set at the routing layer.
-- Your logging module doesn't know who the current user is.
-- When your configuration changes, there is no smooth way to notify all corners of the application.
-
-This leads to large amounts of boilerplate code and inconsistent behavior.
-
-### HypGo's core design philosophy is deep integration.
-
-- **Unified Context**: Flows through the entire request lifecycle — from middleware and handlers to database operations, easily passing data and controlling timeouts and cancellation.
-- **GC Optimizations**: `sync.Pool` manages Context, Params, WebSocket broadcast slices, and RouteCache items, significantly reducing GC pressure at 100k+ QPS.
-- **Secure Middleware**: Rate Limiter, Circuit Breaker, JWT, and CSRF all use `crypto/rand`; the Rate Limiter automatically cleans up expired entries to prevent memory leaks.
-
-In the end, what you get is not just a collection of features, but a **highly cohesive, loosely coupled** application platform.
-
----
-
-## 4. The AI Collaboration Gap: Letting AI Truly Understand Your Project
+## 2. The AI Collaboration Gap: Letting AI Truly Understand Your Project
 
 This is the fourth problem I deeply felt from late 2025 through 2026, as AI-assisted coding emerged and clearly was not going to go away. It became the core motivation driving HypGo toward v0.8 (versions before 0.7 had no AI-human collaboration features).
 
@@ -119,6 +79,48 @@ hyp migrate diff          # Auto-generate SQL migration from model struct change
 ```
 
 This creates a complete closed loop: **AI understands → generates → verifies → understands again (upgrade, new version)**.
+
+---
+
+## 3. Building a Seamless Development Experience
+
+A lack of integration is the inevitable result of the first two problems. When you manually piece together logging, routing, ORM, and configuration modules, they remain disconnected:
+
+- Your ORM is unaware of the request timeout set at the routing layer.
+- Your logging module doesn't know who the current user is.
+- When your configuration changes, there is no smooth way to notify all corners of the application.
+
+This leads to large amounts of boilerplate code and inconsistent behavior.
+
+### HypGo's core design philosophy is deep integration.
+
+- **Unified Context**: Flows through the entire request lifecycle — from middleware and handlers to database operations, easily passing data and controlling timeouts and cancellation.
+- **GC Optimizations**: `sync.Pool` manages Context, Params, WebSocket broadcast slices, and RouteCache items, significantly reducing GC pressure at 100k+ QPS.
+- **Secure Middleware**: Rate Limiter, Circuit Breaker, JWT, and CSRF all use `crypto/rand`; the Rate Limiter automatically cleans up expired entries to prevent memory leaks.
+
+In the end, what you get is not just a collection of features, but a **highly cohesive, loosely coupled** application platform.
+
+---
+
+
+## 2. From "Lightweight" to "Just Right": Say Goodbye to Analysis Paralysis
+
+Many frameworks pride themselves on being "lightweight," which is certainly appealing at first. But "lightweight" often means "empty." When you need to handle databases, configurations, validation, logging, and other real-world business requirements, you are immediately thrown into an "ocean of choices":
+
+- For logging, should I use `logrus`, `zap`, or `zerolog`?
+- For an ORM, should I choose `GORM`, `sqlx`, or `ent`? How do they interact with the framework's Context?
+- For configuration management, should I use `Viper` or native flags?
+
+This model shifts the heavy responsibility of architectural integration entirely onto the developer.
+
+### HypGo chooses a different path: curated solutions, deeply integrated with AI.
+
+- **Logging**: Built-in structured logging, automatically bound to the request lifecycle — every log line includes a Request-ID.
+- **Configuration**: Powerful config module that reads from files and environment variables, available via dependency injection.
+- **Database**: Seamless Bun ORM integration, `*bun.DB` directly from Context, automatic transaction management; plus a full Redis/KeyDB high-level wrapper and complete Cassandra 5.0 driver.
+- **Multi-Protocol Schema**: REST, gRPC, Bot, MCP, WebSocket, and CLI — all six protocols managed in a single Schema Registry, with one Manifest covering all APIs.
+
+Use the built-in solutions for out-of-the-box convenience, or swap them out if needed. The goal is to eliminate unnecessary decision fatigue.
 
 ---
 
