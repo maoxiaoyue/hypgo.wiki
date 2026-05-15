@@ -10,7 +10,14 @@
 
 Early in development, my original focus was QUIC (HTTP/3) as the primary feature. But the AI tooling landscape shifted significantly through 2026, so I adjusted direction toward a development experience that makes **AI-human collaboration more efficient**.
 
-In AI-assisted development, a common challenge is that AI tools spend large amounts of tokens just trying to understand a project. In traditional frameworks, AI typically has to read handlers, services, and models scattered across many files before it can infer API structure and business constraints — consuming tokens and creating opportunities for misunderstanding.
+In AI-assisted development, the challenges can be summarized as four core problems:
+
+| # | Problem | How It Manifests |
+|---|---------|-----------------|
+| 1 | **Token consumption** | AI must read handlers, services, and models scattered across many files to infer API structure — large amounts of tokens spent on "understanding" rather than "producing" |
+| 2 | **Result validation** | AI-generated code lacks automatic verification — teams rely on manual review or hand-written tests, which is slow and error-prone |
+| 3 | **Inability to correctly understand requirements** | AI infers business logic from scattered code and may miss middleware side effects or business constraints, producing code that is "syntactically correct but logically wrong" |
+| 4 | **Communication misunderstandings** | Free-form requirement descriptions are easily misinterpreted. Without explicit definitions for naming conventions, error code formats, and response structures, AI makes different choices every time |
 
 ## What Problem Does This Framework Solve?
 
