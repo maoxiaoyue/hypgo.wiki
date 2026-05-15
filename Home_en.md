@@ -6,6 +6,8 @@
 
 ## Background and Goals
 
+> *AI won't replace humans — if humans learn to use AI smartly.*
+
 Early in development, my original focus was QUIC (HTTP/3) as the primary feature. But the AI tooling landscape shifted significantly through 2026, so I adjusted direction toward a development experience that makes **AI-human collaboration more efficient**.
 
 In AI-assisted development, a common challenge is that AI tools spend large amounts of tokens just trying to understand a project. In traditional frameworks, AI typically has to read handlers, services, and models scattered across many files before it can infer API structure and business constraints — consuming tokens and creating opportunities for misunderstanding.
