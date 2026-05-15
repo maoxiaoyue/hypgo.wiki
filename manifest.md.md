@@ -237,6 +237,7 @@ Manifest 支援兩層增強機制，自動填充 Summary、Tags、Description �
 
 | 模式 | 說明 | 適用場景 |
 |------|------|---------|
+| `none` | 不使用 | X |
 | `ollama` | 連接本地 Ollama | 開發環境，零費用 |
 | `api` | OpenAI / Anthropic / Gemini | 正式環境，最高品質 |
 | `rag` | 向量資料庫 + embedding + LLM | 大型專案，最精確 |
