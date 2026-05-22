@@ -63,6 +63,7 @@
 - [Theory](docs\en\theory.md)
 - [Suggestions](docs\en\suggestion.md)
 - [How to use Schema](docs\en\how_to_schema.md)
+- [About Harness](docs\en\harness_en.md)
 
 **Packages**
 - [config](config_en.md) — Configuration
