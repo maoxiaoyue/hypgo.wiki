@@ -6,6 +6,15 @@
 
 ## 中文文件
 
+**設計文件**
+- [背景故事](Story.md)
+- [理論基礎](theory.md)
+- [設計建議](suggestion.md)
+- [Schema 使用方式](how_to_schema.md)
+- [Input / Output](input_output.md)
+- [Manifest 說明](manifest.md)
+- [Harness](harness.md)
+
 **套件**
 - [config](config.md) — 設定
 - [context](context.md) — 請求上下文
@@ -45,17 +54,15 @@
 - [hyp version](hyp-version.md)
 - [hyp difflog](hyp-difflog.md)
 
-**設計文件**
-- [背景故事](Story.md)
-- [理論基礎](theory.md)
-- [設計建議](suggestion.md)
-- [Schema 使用方式](how_to_schema.md)
-- [Input / Output](input_output.md)
-- [Manifest 說明](manifest.md)
-
 ---
 
 ## English Docs
+
+**Design Docs**
+- [Background Story](docs\en\Story.md)
+- [Theory](docs\en\theory.md)
+- [Suggestions](docs\en\suggestion.md)
+- [How to use Schema](docs\en\how_to_schema.md)
 
 **Packages**
 - [config](config_en.md) — Configuration
@@ -95,10 +102,3 @@
 - [hyp health](hyp-health_en.md)
 - [hyp version](hyp-version_en.md)
 - [hyp difflog](hyp-difflog_en.md)
-
-**Design Docs**
-- [Background Story](docs\en\Story.md)
-- [Theory](docs\en\theory.md)
-- [Suggestions](docs\en\suggestion.md)
-- [How to use Schema](docs\en\how_to_schema.md)
-
